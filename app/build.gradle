@@ -1,0 +1,4 @@
+plugins { id 'com.android.application' }
+android { namespace 'cz.haamos.floating'; compileSdk 36
+ defaultConfig { applicationId 'cz.haamos.floating'; minSdk 26; targetSdk 36; versionCode 22; versionName '0.9.13' } }
+dependencies { testImplementation 'junit:junit:4.13.2' }
