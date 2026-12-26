@@ -1,0 +1,1 @@
+Customizable floating shortcuts for Android apps.

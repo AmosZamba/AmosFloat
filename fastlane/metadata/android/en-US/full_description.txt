@@ -1,0 +1,1 @@
+Open up to six selected apps from a floating menu. Customize its position, size, colors and opacity. Optional startup after reboot. Requires permission to display over other apps. No internet permission; settings are stored locally.

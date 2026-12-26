@@ -9,3 +9,6 @@ Use Android SDK 36 and Gradle 8.9 with JDK 17. Run `gradle testDebugUnitTest ass
 Plovoucí nabídka až šesti aplikací. Nastavitelná barva, průhlednost, velikost a poloha. Vyžaduje povolení překrytí. Nastavení zůstává v zařízení.
 
 Current source version: 0.9.13.
+
+## Continuous integration
+GitHub Actions builds and tests debug APKs. These are not production-signed releases and may not update an existing installation.

@@ -1,0 +1,1 @@
+Spouštějte až šest vybraných aplikací z plovoucí nabídky. Upravte polohu, velikost, barvy a průhlednost. Volitelný start po restartu. Vyžaduje oprávnění k překrytí ostatních aplikací. Bez oprávnění k internetu; nastavení se ukládá lokálně.
