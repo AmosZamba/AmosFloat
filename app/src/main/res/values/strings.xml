@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">AmosFloat</string>
+    <string name="overlay_settings_fallback">Open Settings → Apps → Special app access.</string>
+    <string name="overlay_granted">Display over other apps is allowed.</string>
+    <string name="overlay_instructions">To show the button over your dashboard, select AmosFloat in Settings and allow display over other apps. The button will start when you return.</string>
+    <string name="overlay_restricted">\n\nIf the switch is disabled, open App info → ⋮ → Allow restricted settings, only if you trust this app. Then turn on the Floating button switch again.</string>
+    <string name="start_denied">Android did not allow the app to start. Check permissions.</string>
+    <string name="floating_button">Floating button</string>
+    <string name="button_size">Floating button size</string>
+    <string name="background_opacity">Background opacity</string>
+    <string name="symbol_color">Symbol color</string>
+    <string name="background_color">Background color</string>
+    <string name="icon_preview">App icon preview</string>
+    <string name="app_icon_size">App icon size</string>
+    <string name="icon_background_opacity">Icon background opacity</string>
+    <string name="app_icon_background">App icon background</string>
+    <string name="close_settings">Close settings</string>
+    <string name="startup">Startup</string>
+    <string name="start_on_boot">Start after reboot</string>
+    <string name="app_info">App info</string>
+    <string name="my_apps">My apps</string>
+    <string name="drag_help">Press and hold an icon to move it. Tap to change the app.</string>
+    <string name="add">Add</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="appearance">Appearance</string>
+    <string name="reset_appearance">Reset appearance to defaults</string>
+    <string name="reset_title">Reset appearance to defaults?</string>
+    <string name="reset_details">Sizes, colors and opacity will return to their defaults. Selected apps, their order, button position and automatic startup will be preserved.</string>
+    <string name="cancel">Cancel</string>
+    <string name="reset">Reset</string>
+    <string name="select_app">Select app</string>
+    <string name="search_app">Search apps</string>
+    <string name="choose_app_number">Choose app · %1$d</string>
+    <string name="remove">Remove</string>
+    <string name="custom_color">Custom color</string>
+    <string name="apply">Apply</string>
+    <string name="hex_error">Enter six HEX digits, for example #89DACC</string>
+    <string name="notification_channel">Floating launcher</string>
+    <string name="notification_active">Floating menu active</string>
+    <string name="launch_failed">Cannot open app</string>
+    <string name="app_settings">App settings</string>
+    <string name="open_settings_failed">Cannot open settings</string>
+    <string name="apps">Apps</string>
+    <string name="color_chip">Color %1$s</string>
+    <string name="palette_hex">HEX color value</string>
+    <string name="picker_hint">Enter HEX color (#RRGGBB)</string>
+    <string name="button_scale">%1$s   %2$d%3$s</string>
+</resources>
