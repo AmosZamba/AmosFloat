@@ -15,7 +15,7 @@
 - [x] NUC7 manual AAPT2/Java 21/D8/zipalign build, plus 12/12 JUnit tests.
 - [x] Independent GitHub CI on branch: 52076270745 (success), PR #1 merged to main (813b7f3).
 - [x] Signed on NUC7 using the existing release certificate; APK v2/v3 signature, cert SHA-256 and zip alignment verified.
-- [ ] Upload verified release APK and checksum as GitHub prerelease (requires release upload capability).
+- [x] Published APK and checksum as GitHub prerelease v0.9.14; downloaded both again and verified SHA-256 and production certificate.
 - [ ] Test release installation and settings migration before replacing legacy test builds.
 
 ## Distribution
