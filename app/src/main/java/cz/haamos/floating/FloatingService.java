@@ -67,8 +67,8 @@ public class FloatingService extends Service implements SharedPreferences.OnShar
     super.onCreate();
     if(!android.provider.Settings.canDrawOverlays(this)){stopSelf();return;}
     NotificationManager nm=getSystemService(NotificationManager.class);
-    nm.createNotificationChannel(new NotificationChannel("floating","Plovoucí spouštěč",NotificationManager.IMPORTANCE_LOW));
-    Notification notification=new Notification.Builder(this,"floating").setContentTitle("AmosFloat").setContentText("Plovoucí nabídka aktivní").setSmallIcon(android.R.drawable.ic_menu_view).build();
+    nm.createNotificationChannel(new NotificationChannel("floating",getString(R.string.notification_channel),NotificationManager.IMPORTANCE_LOW));
+    Notification notification=new Notification.Builder(this,"floating").setContentTitle("AmosFloat").setContentText(getString(R.string.notification_active)).setSmallIcon(android.R.drawable.ic_menu_view).build();
     try{startForeground(1,notification);}catch(SecurityException|IllegalStateException ex){fail();return;}
     wm=(WindowManager)getSystemService(WINDOW_SERVICE);
     int flags=WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN;
@@ -78,7 +78,7 @@ public class FloatingService extends Service implements SharedPreferences.OnShar
     bubbleParams.y=Math.max(0,prefs().getInt("y",dp(250)));
     bubble=new Orb(this);
     constrain();
-    bubble.setContentDescription("Aplikace");
+    bubble.setContentDescription(getString(R.string.apps));
     try{wm.addView(bubble,bubbleParams);}
     catch(WindowManager.BadTokenException|WindowManager.InvalidDisplayException|SecurityException ex){fail();return;}
     report(true);
@@ -152,13 +152,13 @@ public class FloatingService extends Service implements SharedPreferences.OnShar
         closeMenu();
         try{startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}
         catch(ActivityNotFoundException|SecurityException ex){
-          Toast.makeText(this,"Aplikaci nelze spustit",Toast.LENGTH_SHORT).show();
+          Toast.makeText(this,getString(R.string.launch_failed),Toast.LENGTH_SHORT).show();
         }
       });
     }
     TextView settings=new TextView(this);
     settings.setText("⚙");settings.setTextSize(20);settings.setGravity(Gravity.CENTER);
-    settings.setTextColor(0xffffffff);settings.setContentDescription("Nastavení aplikace");
+    settings.setTextColor(0xffffffff);settings.setContentDescription(getString(R.string.app_settings));
     settings.setBackground(background((Appearance.alpha(prefs().getInt("tileOpacity",90))<<24)|(prefs().getInt("tile",0xff17292c)&0xffffff),20));
     int settingsHeight=dp(48);
     LinearLayout.LayoutParams settingsParams=new LinearLayout.LayoutParams(iconPx,settingsHeight);
@@ -167,7 +167,7 @@ public class FloatingService extends Service implements SharedPreferences.OnShar
     settings.setOnClickListener(v->{
       closeMenu();
       try{startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP));}
-      catch(ActivityNotFoundException|SecurityException ex){Toast.makeText(this,"Nastavení nelze otevřít",Toast.LENGTH_SHORT).show();}
+      catch(ActivityNotFoundException|SecurityException ex){Toast.makeText(this,getString(R.string.open_settings_failed),Toast.LENGTH_SHORT).show();}
     });
     // Consume the dismissing tap so it cannot activate a dashboard control.
     panel=new FrameLayout(this);

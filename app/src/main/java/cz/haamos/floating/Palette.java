@@ -13,7 +13,7 @@ final class Palette extends View {
  Runnable change;
  float x,y,r;
  Shader rainbow,fade;
- Palette(Context c){super(c);setContentDescription("Vlastní barva");}
+ Palette(Context c){super(c);setContentDescription(c.getString(R.string.custom_color));}
  protected void onSizeChanged(int w,int h,int ow,int oh){
    x=w/2f;y=h/2f;r=Math.max(1,Math.min(x,y)*.91f);
    rainbow=new SweepGradient(x,y,spectrum,null);
@@ -51,7 +51,7 @@ final class Palette extends View {
    Orb orb=new Orb(a);ImageView icon=new ImageView(a);
    icon.setImageDrawable(a.iconPreview.getDrawable().getConstantState()!=null?a.iconPreview.getDrawable().getConstantState().newDrawable():a.iconPreview.getDrawable());
    line.addView(key.equals("tile")?icon:orb,a.dp(54),a.dp(54));
-   EditText code=new EditText(a);code.setSingleLine();code.setHint("#RRGGBB");code.setContentDescription("HEX");
+   EditText code=new EditText(a);code.setSingleLine();code.setHint(R.string.picker_hint);code.setContentDescription(a.getString(R.string.palette_hex));
    line.addView(code,new LinearLayout.LayoutParams(0,-2,1));
    boolean[] syncing={false};
    IntConsumer render=color->{
@@ -73,10 +73,10 @@ final class Palette extends View {
      }
    });
    code.setText(Colors.hex(original));
-   AlertDialog d=new AlertDialog.Builder(a).setTitle(title).setView(scroll).setNegativeButton("Zrušit",null).setPositiveButton("Použít",null).create();
+   AlertDialog d=new AlertDialog.Builder(a).setTitle(title).setView(scroll).setNegativeButton(a.getString(R.string.cancel),null).setPositiveButton(a.getString(R.string.apply),null).create();
    d.show();d.getButton(-1).setOnClickListener(v->{
      Integer c=Colors.parse(code.getText().toString());
-     if(c==null){code.setError("Zadej šest číslic HEX, například #89DACC");return;}
+     if(c==null){code.setError(a.getString(R.string.hex_error));return;}
      save.accept(c);d.dismiss();
    });
  }

@@ -18,7 +18,7 @@ public class MainActivity extends Activity {
    catch(ActivityNotFoundException|SecurityException ex){
      try{startActivity(new Intent(action));return true;}
      catch(ActivityNotFoundException|SecurityException ignored){
-       Toast.makeText(this,"Otevři Nastavení → Aplikace → Zvláštní přístup.",Toast.LENGTH_LONG).show();
+       Toast.makeText(this,getString(R.string.overlay_settings_fallback),Toast.LENGTH_LONG).show();
        return false;
      }
    }
@@ -29,14 +29,14 @@ public class MainActivity extends Activity {
    active.setChecked(ok && FloatingService.running);
    updating=false;
    info.setVisibility(ok?View.GONE:View.VISIBLE);
-   help.setText(ok?"Zobrazení přes jiné aplikace je povoleno.":
-     "Pro tlačítko nad dashboardem vyber v nastavení AmosFloat a povol zobrazení přes jiné aplikace. Po návratu se tlačítko zapne."+
-     (returned?"\n\nPokud je přepínač zablokovaný, otevři Informace o aplikaci → ⋮ → Povolit omezená nastavení, jen pokud aplikaci důvěřuješ. Potom znovu zapni přepínač Plovoucí tlačítko.":""));
+   help.setText(ok?getString(R.string.overlay_granted):
+     getString(R.string.overlay_instructions)+
+     (returned?getString(R.string.overlay_restricted):""));
  }
  void launchBubble(){
    try{startForegroundService(new Intent(this,FloatingService.class));}
    catch(IllegalStateException|SecurityException e){
-     Toast.makeText(this,"Android spuštění nepovolil. Zkontroluj oprávnění.",Toast.LENGTH_LONG).show();
+     Toast.makeText(this,getString(R.string.start_denied),Toast.LENGTH_LONG).show();
    }
  }
  @Override protected void onSaveInstanceState(Bundle state){
@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
      chip.setBackground(bg);
      LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(40),1);lp.setMargins(dp(2),0,dp(2),0);
      row.addView(chip,lp);
-     chip.setTag(c);chip.setContentDescription(Colors.hex(c));chip.setOnClickListener(v->save.accept(c));
+     chip.setTag(c);chip.setContentDescription(getString(R.string.color_chip,Colors.hex(c)));chip.setOnClickListener(v->save.accept(c));
      if(prefs().getInt(key,fallback)==c)chip.setText("✓");
    }
    Palette custom=new Palette(this);
@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
    surface.setCornerRadius(dp(20));
    card.setBackground(surface);
    TextView name=new TextView(this);
-   name.setText("Plovoucí tlačítko");
+   name.setText(getString(R.string.floating_button));
    name.setTextSize(21);
    name.setTextColor(Color.WHITE);
    LinearLayout cardHeader=new LinearLayout(this);
@@ -126,15 +126,15 @@ public class MainActivity extends Activity {
    root.addView(card);
    LinearLayout originalRoot=root;
    root=card;
-   slider("Velikost plovoucího tlačítka","buttonSize",24,80,48," dp",n->{
+   slider(getString(R.string.button_size),"buttonSize",24,80,48," dp",n->{
      ViewGroup.LayoutParams lp=preview.getLayoutParams();
      lp.width=lp.height=dp(n);
      preview.setLayoutParams(lp);
    });
-   slider("Krytí pozadí","opacity",0,100,85," %",n->preview.invalidate());
+   slider(getString(R.string.background_opacity),"opacity",0,100,85," %",n->preview.invalidate());
    root=originalRoot;
-   tone("Barva symbolu", "accent", Orb.DEFAULT);
-   tone("Barva pozadí", "surface", 0xff101920);
+   tone(getString(R.string.symbol_color), "accent", Orb.DEFAULT);
+   tone(getString(R.string.background_color), "surface", 0xff101920);
    LinearLayout iconCard=new LinearLayout(this);
    iconCard.setGravity(Gravity.CENTER_VERTICAL);
    iconCard.setOrientation(LinearLayout.VERTICAL);
@@ -142,7 +142,7 @@ public class MainActivity extends Activity {
    android.graphics.drawable.GradientDrawable iconSurface=new android.graphics.drawable.GradientDrawable();
    iconSurface.setColor(0xff1d2833);iconSurface.setCornerRadius(dp(20));iconCard.setBackground(iconSurface);
    TextView iconName=new TextView(this);
-   iconName.setText("Náhled ikony aplikace");iconName.setTextSize(18);iconName.setTextColor(Color.WHITE);
+   iconName.setText(getString(R.string.icon_preview));iconName.setTextSize(18);iconName.setTextColor(Color.WHITE);
    LinearLayout iconHeader=new LinearLayout(this);
    iconHeader.setGravity(Gravity.CENTER_VERTICAL);
    iconHeader.addView(iconName,new LinearLayout.LayoutParams(0,-2,1));
@@ -160,13 +160,13 @@ public class MainActivity extends Activity {
    iconCard.addView(iconHeader,new LinearLayout.LayoutParams(-1,-2));
    root.addView(iconCard);
    root=iconCard;
-   slider("Velikost ikon aplikací","iconSize",32,96,48," dp",n->{
+   slider(getString(R.string.app_icon_size),"iconSize",32,96,48," dp",n->{
      ViewGroup.LayoutParams lp=iconPreview.getLayoutParams();
      lp.width=lp.height=dp(n);iconPreview.setLayoutParams(lp);styleIconPreview(iconPreview,n);
    });
-   slider("Krytí pozadí ikon","tileOpacity",0,100,90," %",n->styleIconPreview(iconPreview,Appearance.icon(prefs().getInt("iconSize",48))));
+   slider(getString(R.string.icon_background_opacity),"tileOpacity",0,100,90," %",n->styleIconPreview(iconPreview,Appearance.icon(prefs().getInt("iconSize",48))));
    root=originalRoot;
-   tone("Pozadí ikon aplikací","tile",0xff17292c);
+   tone(getString(R.string.app_icon_background),"tile",0xff17292c);
  }
 
  void styleIconPreview(ImageView icon,int size){
@@ -182,7 +182,7 @@ public class MainActivity extends Activity {
  void slider(String title,String key,int min,int max,int fallback,String unit,java.util.function.IntConsumer preview){
    TextView value=new TextView(this);
    int initial=Appearance.clamp(prefs().getInt(key,fallback),min,max);
-   value.setText(title+"   "+initial+unit);
+   value.setText(getString(R.string.button_scale,title,initial,unit));
    value.setPadding(0,dp(12),0,0);root.addView(value);
    SeekBar bar=new SeekBar(this);
    bar.setMax(max-min);bar.setProgress(initial-min);bar.setMinimumHeight(dp(48));bar.setContentDescription(title);
@@ -191,7 +191,7 @@ public class MainActivity extends Activity {
      public void onStopTrackingTouch(SeekBar s){}
      public void onProgressChanged(SeekBar s,int progress,boolean user){
        int n=progress+min;
-       value.setText(title+"   "+n+unit);
+       value.setText(getString(R.string.button_scale,title,n,unit));
        if(user){prefs().edit().putInt(key,n).apply();preview.accept(n);}
      }
    });
@@ -208,12 +208,12 @@ public class MainActivity extends Activity {
  setContentView(sc);
  LinearLayout top=new LinearLayout(this);top.setGravity(Gravity.RIGHT);root.addView(top);
  TextView exit=new TextView(this);exit.setText("×");exit.setTextSize(28);exit.setTextColor(0xffffffff);exit.setGravity(Gravity.CENTER);
- exit.setContentDescription("Zavřít nastavení");top.addView(exit,new LinearLayout.LayoutParams(dp(48),dp(48)));
+ exit.setContentDescription(getString(R.string.close_settings));top.addView(exit,new LinearLayout.LayoutParams(dp(48),dp(48)));
  exit.setOnClickListener(v->{pending=false;finishAndRemoveTask();});
- heading("Spouštění");
- active=new Switch(this);active.setText("Plovoucí tlačítko");active.setMinHeight(dp(52));root.addView(active);
+ heading(getString(R.string.startup));
+ active=new Switch(this);active.setText(getString(R.string.floating_button));active.setMinHeight(dp(52));root.addView(active);
  Switch boot=new Switch(this);
- boot.setText("Spouštět po restartu");boot.setMinHeight(dp(52));
+ boot.setText(getString(R.string.start_on_boot));boot.setMinHeight(dp(52));
  boot.setChecked(prefs().getBoolean("autostart",false));
  boot.setOnCheckedChangeListener((v,on)->prefs().edit().putBoolean("autostart",on).apply());
  root.addView(boot);
@@ -231,13 +231,13 @@ public class MainActivity extends Activity {
    }
  });
  info=new Button(this);style(info);root.addView(info);
- info.setText("Informace o aplikaci");
+ info.setText(getString(R.string.app_info));
  info.setOnClickListener(v->openSystem(Settings.ACTION_APPLICATION_DETAILS_SETTINGS));
 
 
  refreshPermission();
- heading("Moje aplikace");
- TextView dragHelp=new TextView(this);dragHelp.setText("Podrž ikonu a přetáhni ji na jiné místo. Klepnutím změníš aplikaci.");dragHelp.setTextColor(0xffaebdc8);dragHelp.setPadding(0,0,0,dp(8));root.addView(dragHelp);
+ heading(getString(R.string.my_apps));
+ TextView dragHelp=new TextView(this);dragHelp.setText(getString(R.string.drag_help));dragHelp.setTextColor(0xffaebdc8);dragHelp.setPadding(0,0,0,dp(8));root.addView(dragHelp);
  for(int r=0;r<2;r++){
    LinearLayout row=new LinearLayout(this);root.addView(row);
    for(int k=0;k<3;k++){
@@ -245,10 +245,10 @@ public class MainActivity extends Activity {
      String pkg=prefs().getString("slot"+index,"");
      Button tile=new Button(this);style(tile);tile.setTextSize(13);tile.setMaxLines(2);
      tile.setEllipsize(android.text.TextUtils.TruncateAt.END);
-     tile.setText(pkg.isEmpty()?"Přidat":label(pkg));
+     tile.setText(pkg.isEmpty()?getString(R.string.add):label(pkg));
      android.graphics.drawable.Drawable image=getDrawable(android.R.drawable.ic_input_add);
      if(!pkg.isEmpty())try{image=getPackageManager().getApplicationIcon(pkg);}
-     catch(android.content.pm.PackageManager.NameNotFoundException missing){tile.setText("Nedostupná");}
+     catch(android.content.pm.PackageManager.NameNotFoundException missing){tile.setText(getString(R.string.unavailable));}
      if(image!=null){image.setBounds(0,0,dp(38),dp(38));tile.setCompoundDrawables(null,image,null,null);}
      tile.setCompoundDrawablePadding(dp(6));tile.setPadding(dp(3),dp(12),dp(3),dp(8));
      row.addView(tile,new LinearLayout.LayoutParams(0,dp(104),1));tile.setOnClickListener(v->choose(index));
@@ -273,8 +273,8 @@ public class MainActivity extends Activity {
      });
    }
  }
- heading("Vzhled");appearance();
- Button reset=new Button(this);style(reset);reset.setText("Obnovit výchozí vzhled");
+ heading(getString(R.string.appearance));appearance();
+ Button reset=new Button(this);style(reset);reset.setText(getString(R.string.reset_appearance));
  reset.setOnClickListener(v->confirmReset());root.addView(reset);
  }
  void moveSlot(int from,int to){
@@ -288,16 +288,16 @@ public class MainActivity extends Activity {
    for(int i=0;i<6;i++)edit.putString("slot"+i,slots[i]);edit.apply();
  }
  void confirmReset(){
-   new AlertDialog.Builder(this).setTitle("Obnovit výchozí vzhled?")
-     .setMessage("Vrátí velikosti, barvy a krytí na původní hodnoty. Vybrané aplikace, jejich pořadí, poloha tlačítka a automatické spouštění zůstanou zachované.")
-     .setNegativeButton("Zrušit",null)
-     .setPositiveButton("Obnovit",(dialog,which)->{
+   new AlertDialog.Builder(this).setTitle(getString(R.string.reset_title))
+     .setMessage(getString(R.string.reset_details))
+     .setNegativeButton(getString(R.string.cancel),null)
+     .setPositiveButton(getString(R.string.reset),(dialog,which)->{
        android.content.SharedPreferences.Editor edit=prefs().edit();
        for(String key:new String[]{"buttonSize","iconSize","opacity","tileOpacity","accent","surface","tile"})edit.remove(key);
        edit.apply();draw();
      }).show();
  }
- String label(String pkg){if(pkg.isEmpty())return "Vybrat aplikaci";try{return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pkg,0)).toString();}catch(Exception e){return pkg;}}
+ String label(String pkg){if(pkg.isEmpty())return getString(R.string.select_app);try{return getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(pkg,0)).toString();}catch(Exception e){return pkg;}}
  void choose(int index){
    Intent q=new Intent(Intent.ACTION_MAIN);q.addCategory(Intent.CATEGORY_LAUNCHER);
    java.util.List<android.content.pm.ResolveInfo> all=getPackageManager().queryIntentActivities(q,0);
@@ -307,7 +307,7 @@ public class MainActivity extends Activity {
    final java.util.List<android.content.pm.ResolveInfo> choices=all;
    all.sort((a,b)->a.loadLabel(getPackageManager()).toString().compareToIgnoreCase(b.loadLabel(getPackageManager()).toString()));
    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(16),dp(8),dp(16),dp(8));
-   EditText search=new EditText(this);search.setSingleLine(true);search.setHint("Vyhledat aplikaci");body.addView(search);
+   EditText search=new EditText(this);search.setSingleLine(true);search.setHint(getString(R.string.search_app));body.addView(search);
    ListView list=new ListView(this);list.setDivider(null);body.addView(list,new LinearLayout.LayoutParams(-1,dp(360)));
    java.util.ArrayList<android.content.pm.ResolveInfo> filtered=new java.util.ArrayList<>(all);
    BaseAdapter adapter=new BaseAdapter(){
@@ -322,7 +322,7 @@ public class MainActivity extends Activity {
      }
    };
    list.setAdapter(adapter);
-   AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Vyber aplikaci · "+(index+1)).setView(body).setNeutralButton("Odebrat",(d,w)->{prefs().edit().remove("slot"+index).apply();draw();}).setNegativeButton("Zrušit",null).create();
+   AlertDialog dialog=new AlertDialog.Builder(this).setTitle(getString(R.string.choose_app_number,index+1)).setView(body).setNeutralButton(getString(R.string.remove),(d,w)->{prefs().edit().remove("slot"+index).apply();draw();}).setNegativeButton(getString(R.string.cancel),null).create();
    list.setOnItemClickListener((parent,v,i,id)->{prefs().edit().putString("slot"+index,filtered.get(i).activityInfo.packageName).apply();dialog.dismiss();draw();});
    search.addTextChangedListener(new android.text.TextWatcher(){
      public void beforeTextChanged(CharSequence s,int a,int c,int f){}
