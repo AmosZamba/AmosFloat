@@ -13,8 +13,9 @@
 - [x] Resource-level review of dialogs, notifications, accessibility labels and automatic Android language selection; device-based UX check remains pending.
 - [x] No intended behavioral or visual changes; hardware verification remains pending.
 - [x] NUC7 manual AAPT2/Java 21/D8/zipalign build, plus 12/12 JUnit tests.
-- [ ] Independent GitHub CI on branch.
-- [ ] Sign using existing release certificate, verify APK and checksum; do not publish without CI review.
+- [x] Independent GitHub CI on branch: 52076270745 (success), PR #1 merged to main (813b7f3).
+- [x] Signed on NUC7 using the existing release certificate; APK v2/v3 signature, cert SHA-256 and zip alignment verified.
+- [ ] Upload verified release APK and checksum as GitHub prerelease (requires release upload capability).
 - [ ] Test release installation and settings migration before replacing legacy test builds.
 
 ## Distribution
@@ -34,3 +35,9 @@ Never publish signing keys or passwords. Do not replace the signing identity. Ea
 - No remaining Czech user-facing strings in checked Java files, and no new internet permission.
 - Java compiled successfully against Android API 36; JUnit 12 tests passed; AAPT2 resources, D8 and zipalign succeeded.
 - This confirms a local build, **not** yet a signed/publicly released build or a runtime test on Lenovo.
+
+### Local signed artifact
+- Path on NUC7: `/home/nucadmin/amosfloat-public.F5vfhj/.build-v0914/release/AmosFloat-v0.9.14.apk` (not committed).
+- SHA-256: `b1c71cce11b8eb6c48c9c21497e13b376c098fbeaffb63081d6ca2984c744307`
+- Certificate SHA-256: `03a01886af5d2e037f55707a71567b5249570190727929bb1cdb2767e946a619`
+- No installation or removal was performed on the Lenovo tablet.
