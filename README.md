@@ -14,3 +14,7 @@ App interface languages: English (default) and Czech, automatically selected by 
 
 ## Continuous integration
 GitHub Actions builds and tests debug APKs. These are not production-signed releases and may not update an existing installation.
+
+## Privacy
+
+See [Privacy policy](PRIVACY.md).
