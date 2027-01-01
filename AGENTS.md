@@ -1,0 +1,6 @@
+# AmosFloat — maintainer workflow
+
+Primary Android source is this standalone repository, not the legacy AmosFloat release in Lenovo Remote. Main includes localization and reproducible-build changes; verify actual current HEAD, issue, release tag and real tablet install separately. Use existing Gradle tests and build instructions in README, not a new build pipeline. Never replace existing release assets or infer install from GitHub tag.
+
+## Common development entrypoint
+For authorized AmosZamba maintainer/AI work, use the [central development entrypoint](https://github.com/AmosZamba/development/blob/main/START_HERE.md) and current registry before editing. The central repository is private; do not broaden access or disclose private data to public contributors. Verify the actual GitHub branch/HEAD, existing issue and concurrent work. Use an isolated worktree/branch, commit/push coherent checkpoints and record real targeted tests. Do not force-push, clean someone else's working copy, or treat a release artifact as an installed version. No production changes, publication, signing, or permission changes without the required separate approval. This is a workflow guide, not server-side enforcement.
